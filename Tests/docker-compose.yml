@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  database-layer:
+    build:
+      context: ./DbWorkerSolution
+      dockerfile: Dockerfile
+    container_name: database-layer
+    restart: always
+    networks:
+      - internal-network
+
+  api-layer:
+    build:
+      context: ./RestAPISolution
+      dockerfile: Dockerfile
+    container_name: api-layer
+    ports:
+      - "8787:80"
+    restart: always
+    depends_on:
+      - database-layer
+    networks:
+      - internal-network
+
+networks:
+  internal-network:
+    driver: bridge

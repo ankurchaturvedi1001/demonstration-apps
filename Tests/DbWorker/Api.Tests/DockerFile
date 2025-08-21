@@ -1,0 +1,15 @@
+# Use the official .NET SDK image to build the app
+FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
+WORKDIR /src
+
+# Copy everything and build
+COPY . .
+RUN dotnet publish -c Release -o /app
+
+# Use the ASP.NET runtime image to run the app
+FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS runtime
+WORKDIR /app
+COPY --from=build /app .
+
+# Set the entry point
+ENTRYPOINT ["dotnet", "DbWorker.dll"]

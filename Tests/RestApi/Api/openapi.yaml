@@ -1,0 +1,143 @@
+openapi: 3.1.0
+info:
+  title: Proxy Address API
+  version: 1.0.0
+  description: API Proxy for forwarding address management requests to DbWorker
+servers:
+  - url: http://localhost:5000
+paths:
+  /api/address:
+    get:
+      tags: [Address]
+      summary: Get all addresses
+      responses:
+        '200':
+          description: List of addresses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Address'
+        '500':
+          description: Server error
+    post:
+      tags: [Address]
+      summary: Create a new address
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestAddress'
+      responses:
+        '201':
+          description: Address created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Address'
+        '400':
+          description: Invalid input
+        '500':
+          description: Server error
+  /api/address/{id}:
+    get:
+      tags: [Address]
+      summary: Get address by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Address found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Address'
+        '404':
+          description: Address not found
+        '500':
+          description: Server error
+    put:
+      tags: [Address]
+      summary: Update address by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestAddress'
+      responses:
+        '200':
+          description: Address updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Address'
+        '400':
+          description: Invalid input
+        '404':
+          description: Address not found
+        '500':
+          description: Server error
+    delete:
+      tags: [Address]
+      summary: Delete address by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Address deleted
+        '404':
+          description: Address not found
+        '500':
+          description: Server error
+components:
+  schemas:
+    RequestAddress:
+      required:
+        - city
+        - country
+        - name
+        - emailaddress
+      type: object
+      properties:
+        name:
+          type: string
+          nullable: true
+        street:
+          type: string
+          nullable: true
+        city:
+          type: string
+          nullable: true
+        country:
+          type: string
+          nullable: true
+        state:
+          type: string
+          nullable: true
+        zipcode:
+          type: string
+          nullable: true
+        emailaddress:
+          type: string
+          nullable: true
+        phonenumber:
+          type: string
+          nullable: true
+      additionalProperties: false
